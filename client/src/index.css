@@ -1,0 +1,130 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --sidebar-width: 260px;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-family: 'DM Sans', system-ui, sans-serif;
+    background: #0f0f13;
+    color: #e8e8f0;
+    overflow-x: hidden;
+  }
+
+  /* Custom scrollbar */
+  ::-webkit-scrollbar { width: 5px; height: 5px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: #2a2a38; border-radius: 10px; }
+  ::-webkit-scrollbar-thumb:hover { background: #3a3a50; }
+}
+
+@layer components {
+  /* Sidebar */
+  .sidebar {
+    @apply fixed left-0 top-0 h-full bg-surface-50 border-r border-border flex flex-col z-40;
+    width: var(--sidebar-width);
+    transition: transform 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .sidebar-closed {
+    transform: translateX(calc(-1 * var(--sidebar-width)));
+  }
+
+  /* Chat message bubbles */
+  .msg-user {
+    @apply bg-nexus-600/20 border border-nexus-600/30 rounded-2xl rounded-tr-sm px-4 py-3 max-w-[80%] ml-auto;
+  }
+
+  .msg-assistant {
+    @apply bg-surface-50 border border-border rounded-2xl rounded-tl-sm px-4 py-3 max-w-[85%];
+  }
+
+  /* Glassmorphism card */
+  .glass-card {
+    @apply bg-white/5 backdrop-blur-sm border border-white/10 rounded-2xl;
+  }
+
+  /* Gradient text */
+  .gradient-text {
+    @apply bg-nexus-gradient bg-clip-text text-transparent;
+  }
+
+  /* Nexus button primary */
+  .btn-primary {
+    @apply bg-nexus-600 hover:bg-nexus-700 text-white font-medium px-4 py-2 rounded-xl transition-all duration-200 active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .btn-ghost {
+    @apply bg-transparent hover:bg-white/5 text-gray-400 hover:text-white font-medium px-3 py-2 rounded-xl transition-all duration-200;
+  }
+
+  /* Shimmer loading */
+  .shimmer {
+    background: linear-gradient(90deg, #1a1a22 25%, #222230 50%, #1a1a22 75%);
+    background-size: 200% 100%;
+    animation: shimmer 1.5s infinite;
+  }
+
+  /* Input field */
+  .nexus-input {
+    @apply w-full bg-surface-50 border border-border text-white placeholder-gray-500 rounded-xl px-4 py-3 focus:outline-none focus:border-nexus-500 transition-colors duration-200;
+  }
+
+  /* Markdown code blocks */
+  .markdown-content pre {
+    @apply bg-surface-50 border border-border rounded-xl p-4 overflow-x-auto my-3 text-sm font-mono;
+  }
+
+  .markdown-content code:not(pre code) {
+    @apply bg-nexus-950 text-nexus-300 px-1.5 py-0.5 rounded text-sm font-mono;
+  }
+
+  .markdown-content p { @apply mb-3 leading-relaxed; }
+  .markdown-content p:last-child { @apply mb-0; }
+  .markdown-content h1 { @apply text-2xl font-bold mb-3 text-white font-display; }
+  .markdown-content h2 { @apply text-xl font-bold mb-2 text-white font-display; }
+  .markdown-content h3 { @apply text-lg font-semibold mb-2 text-white; }
+  .markdown-content ul { @apply list-disc list-inside mb-3 space-y-1 text-gray-300; }
+  .markdown-content ol { @apply list-decimal list-inside mb-3 space-y-1 text-gray-300; }
+  .markdown-content li { @apply leading-relaxed; }
+  .markdown-content blockquote { @apply border-l-4 border-nexus-500 pl-4 italic text-gray-400 my-3; }
+  .markdown-content table { @apply w-full border-collapse my-3; }
+  .markdown-content th { @apply border border-border bg-surface-50 px-3 py-2 text-left font-semibold; }
+  .markdown-content td { @apply border border-border px-3 py-2; }
+  .markdown-content a { @apply text-nexus-400 hover:text-nexus-300 underline; }
+  .markdown-content strong { @apply text-white font-semibold; }
+  .markdown-content hr { @apply border-border my-4; }
+
+  /* Typing indicator */
+  .typing-dot {
+    @apply w-2 h-2 bg-nexus-400 rounded-full;
+    animation: typing 1.2s ease-in-out infinite;
+  }
+  .typing-dot:nth-child(2) { animation-delay: 0.2s; }
+  .typing-dot:nth-child(3) { animation-delay: 0.4s; }
+}
+
+/* Light mode overrides */
+.light body {
+  background: #f8f8fc;
+  color: #1a1a2e;
+}
+
+.light .sidebar { background: #f0f0f8; border-color: #e0e0ec; }
+.light .msg-assistant { background: #ffffff; border-color: #e0e0ec; color: #1a1a2e; }
+.light .glass-card { background: rgba(0,0,0,0.03); border-color: rgba(0,0,0,0.08); }
+.light .nexus-input { background: #ffffff; border-color: #d0d0e0; color: #1a1a2e; }
+.light .shimmer { background: linear-gradient(90deg, #f0f0f8 25%, #e8e8f4 50%, #f0f0f8 75%); }
