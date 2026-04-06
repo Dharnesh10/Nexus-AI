@@ -47,7 +47,7 @@ const messageSchema = new mongoose.Schema({
   },
   model: {
     type: String,
-    default: 'gemini-2.0-flash-exp'
+    default: 'gemini-2.0-flash-lite'  // ✅ changed
   },
   // Message metadata
   metadata: {

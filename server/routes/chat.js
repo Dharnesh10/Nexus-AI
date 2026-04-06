@@ -6,7 +6,11 @@ const {
 } = require('../controllers/chatController');
 const { protect } = require('../middleware/auth');
 
-router.use(protect); // All chat routes require auth
+// ✅ Public route FIRST (before protect middleware)
+router.get('/shared/:shareId', getSharedChat);
+
+// ✅ Protected routes
+router.use(protect);
 
 router.get('/', getChats);
 router.post('/', createChat);
@@ -17,8 +21,5 @@ router.patch('/:id/rename', renameChat);
 router.patch('/:id/pin', togglePin);
 router.post('/:id/share', shareChat);
 router.delete('/:id/share', unshareChat);
-
-// Public shared chat route
-router.get('/shared/:shareId', getSharedChat);
 
 module.exports = router;

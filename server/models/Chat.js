@@ -19,7 +19,7 @@ const chatSchema = new mongoose.Schema({
   },
   model: {
     type: String,
-    default: 'gemini-2.0-flash-exp'
+    default: 'gemini-2.0-flash-lite'  // ✅ changed from gemini-2.0-flash-exp
   },
   contextBuffer: {
     type: String,
@@ -36,9 +36,8 @@ const chatSchema = new mongoose.Schema({
   },
   shareId: {
     type: String,
-    unique: true,
-    sparse: true,
     default: null
+    // ✅ NO unique, NO sparse here - handled below
   },
   sharedAt: {
     type: Date,
@@ -63,9 +62,11 @@ const chatSchema = new mongoose.Schema({
     default: false
   }
 }, {
-  timestamps: true
+  timestamps: true,
+  autoIndex: false  // ✅ prevent auto index creation
 });
 
+// ✅ Only these indexes - NO shareId unique index
 chatSchema.index({ user: 1, createdAt: -1 });
 chatSchema.index({ user: 1, isDeleted: 1, lastMessageAt: -1 });
 

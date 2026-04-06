@@ -38,7 +38,7 @@ exports.sendChatMessage = async ({ messages, userMessage, attachments = [], cont
 
   try {
     const model = genAI.getGenerativeModel({
-      model: 'gemini-2.0-flash-exp',
+      model: 'gemini-2.0-flash-lite',
       systemInstruction: SYSTEM_INSTRUCTION + (memoryContext ? `\n\nUser context: ${memoryContext}` : ''),
       safetySettings
     });
@@ -84,7 +84,7 @@ exports.sendChatMessage = async ({ messages, userMessage, attachments = [], cont
         total: usage.totalTokenCount || 0
       },
       processingTime: Date.now() - startTime,
-      model: 'gemini-2.0-flash-exp'
+      model: 'gemini-2.0-flash-lite'
     };
   } catch (error) {
     console.error('Gemini chat error:', error);
@@ -93,13 +93,13 @@ exports.sendChatMessage = async ({ messages, userMessage, attachments = [], cont
 };
 
 /**
- * Generate image using Gemini Imagen (gemini-2.0-flash-exp supports image generation)
+ * Generate image using Gemini Imagen (gemini-2.0-flash-lite supports image generation)
  */
 exports.generateImage = async (prompt) => {
   try {
-    // Use gemini-2.0-flash-exp for image generation with responseModalities
+    // Use gemini-2.0-flash-lite for image generation with responseModalities
     const model = genAI.getGenerativeModel({
-      model: 'gemini-2.0-flash-exp-image-generation',
+      model: 'gemini-2.0-flash-lite-preview-image-generation',
       generationConfig: {
         responseModalities: ['Text', 'Image']
       }
@@ -135,7 +135,7 @@ exports.generateImage = async (prompt) => {
  */
 exports.generateChatTitle = async (firstMessage) => {
   try {
-    const model = genAI.getGenerativeModel({ model: 'gemini-1.5-flash' });
+    const model = genAI.getGenerativeModel({ model: 'gemini-2.0-flash-lite' });
     const result = await model.generateContent(
       `Generate a short, descriptive title (max 6 words, no quotes) for a conversation that starts with: "${firstMessage.substring(0, 200)}". Return only the title.`
     );
@@ -152,7 +152,7 @@ exports.compressContext = async (messages) => {
   try {
     if (messages.length < 10) return ''; // No compression needed
 
-    const model = genAI.getGenerativeModel({ model: 'gemini-1.5-flash' });
+    const model = genAI.getGenerativeModel({ model: 'gemini-2.0-flash-lite' });
     const conversationText = messages.map(m => `${m.role}: ${m.content}`).join('\n');
 
     const result = await model.generateContent(
@@ -169,7 +169,7 @@ exports.compressContext = async (messages) => {
  */
 exports.updateMemoryContext = async (existingMemory, newMessages) => {
   try {
-    const model = genAI.getGenerativeModel({ model: 'gemini-1.5-flash' });
+    const model = genAI.getGenerativeModel({ model: 'gemini-2.0-flash-lite' });
     const recent = newMessages.slice(-4).map(m => `${m.role}: ${m.content}`).join('\n');
 
     const result = await model.generateContent(
