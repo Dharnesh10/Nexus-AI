@@ -81,4 +81,14 @@ app.listen(PORT, () => {
   console.log(`🚀 Nexus AI Server running on port ${PORT} [${process.env.NODE_ENV}]`);
 });
 
+app.use((err, req, res, next) => {
+  console.error('FULL ERROR:', err); // add this line
+  const statusCode = err.statusCode || 500;
+  res.status(statusCode).json({
+    success: false,
+    message: err.message || 'Internal Server Error',
+    stack: err.stack // always show stack temporarily
+  });
+});
+
 module.exports = app;
